@@ -1,0 +1,44 @@
+:root {
+    /* ===== Colors ===== */
+    --bg-base: #030712;
+    --bg-surface: #111827;
+    --bg-surface-elevated: #1F2937;
+
+    --text-primary: #F9FAFB;
+    --text-muted: #9CA3AF;
+
+    --accent-primary: #00A6F4;
+    --accent-primary-rgb: 0, 166, 244;
+    --accent-gradient-from: #38BDF8;
+    --accent-gradient-to: #8B5CF6;
+
+    --border-default: #1F2937;
+    --border-strong: #374151;
+
+    --state-error: #EF4444;
+    --state-success: #22C55E;
+
+    /* ===== Typography ===== */
+    --font-serif: 'Fraunces', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* ===== Border Radius ===== */
+    --radius-sm: 8px;
+    /* inline / small UI: button, tag, input */
+    --radius-md: 16px;
+    /* cards / panels */
+    --radius-lg: 24px;
+    /* khối lớn / ảnh nổi bật */
+
+    /* ===== Layout ===== */
+    --navbar-height: 72px;
+    --container-max-width: 1200px;
+}
+
+/* ===== Utility ===== */
+.u-container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+}

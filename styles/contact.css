@@ -1,0 +1,235 @@
+/* =========================================
+   CONTACT SECTION
+   Block: .contact
+   Dùng <footer> theo quy định HTML5 trong code-standards.md
+   ========================================= */
+
+.contact {
+    padding-block: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hiệu ứng ánh sáng nền tinh tế */
+.contact::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center,
+            rgba(var(--accent-primary-rgb), 0.06) 0%,
+            transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.contact__container {
+    max-width: 720px;
+    margin-inline: auto;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+/* ---- Eyebrow + Title ---- */
+
+.contact__eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    margin-bottom: 0.5rem;
+}
+
+.contact__title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.contact__pitch {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-inline: auto;
+    margin-bottom: 2.5rem;
+}
+
+/* ---- CTA buttons ---- */
+
+.contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+/* Nút gửi mail chính — accent solid theo ui-context.md (không dùng gradient) */
+.contact__btn-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 14px 32px;
+    background-color: var(--accent-primary);
+    color: var(--bg-base);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: var(--radius-sm);
+    transition: box-shadow 0.35s ease, transform 0.25s ease;
+}
+
+.contact__btn-mail:hover {
+    box-shadow: 0 0 28px 4px rgba(var(--accent-primary-rgb), 0.45);
+    transform: translateY(-2px);
+}
+
+.contact__btn-mail svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Nút tải CV — secondary outline */
+.contact__btn-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 14px 32px;
+    background-color: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease;
+}
+
+.contact__btn-cv:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 18px 2px rgba(var(--accent-primary-rgb), 0.3);
+    transform: translateY(-2px);
+}
+
+.contact__btn-cv svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---- Divider ---- */
+
+.contact__divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border-default);
+    margin-bottom: 2rem;
+}
+
+/* ---- Social Links ---- */
+
+.contact__social-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.contact__social-list {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.contact__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.contact__social-link:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    background-color: var(--bg-surface-elevated);
+}
+
+.contact__social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---- Footer bottom (copyright) ---- */
+
+.contact__footer-bottom {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-default);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+}
+
+.contact__footer-bottom a {
+    color: var(--accent-primary);
+    transition: opacity 0.2s ease;
+}
+
+.contact__footer-bottom a:hover {
+    opacity: 0.7;
+}
+
+/* ---- reveal animation ---- */
+
+.contact__container>* {
+    /* Không cần — reveal được xử lý qua data-reveal trên từng block con */
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 640px) {
+    .contact {
+        padding-block: 4.5rem 3rem;
+    }
+
+    .contact__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact__btn-mail,
+    .contact__btn-cv {
+        justify-content: center;
+    }
+
+    .contact__social-list {
+        flex-direction: column;
+        align-items: center;
+    }
+}

@@ -1,0 +1,248 @@
+/* =========================================
+   TESTIMONIALS SECTION
+   Block: .testimonials
+   ========================================= */
+
+.testimonials {
+    padding-block: 5rem;
+}
+
+.testimonials__container {
+    max-width: var(--container-max-width);
+    margin-inline: auto;
+}
+
+.testimonials__eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    margin-bottom: 0.5rem;
+}
+
+.testimonials__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.testimonials__subtitle {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+}
+
+/* ---- Grid ---- */
+
+.testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+/* ---- Card ---- */
+
+.testimonial-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--border-strong);
+    transform: translateY(-4px);
+}
+
+/* Dấu trích dẫn mở */
+.testimonial-card__quote-mark {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--accent-primary);
+    opacity: 0.4;
+    user-select: none;
+}
+
+.testimonial-card__quote {
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    line-height: 1.7;
+    flex: 1;
+}
+
+/* Dải sao đánh giá */
+.testimonial-card__stars {
+    display: flex;
+    gap: 3px;
+    color: #FBBF24;
+    /* amber-400 — ngoại lệ duy nhất, không có biến token cho màu sao */
+}
+
+.testimonial-card__stars svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Thông tin người nhận xét */
+.testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+    border-top: 1px solid var(--border-default);
+    padding-top: 1.25rem;
+}
+
+.testimonial-card__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.testimonial-card__author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.testimonial-card__name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+}
+
+.testimonial-card__role {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ---- Social Proof (bằng chứng bổ sung) ---- */
+
+.testimonials__proof {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.proof-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.proof-badge:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+}
+
+.proof-badge svg {
+    width: 16px;
+    height: 16px;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+/* ---- reveal animation ---- */
+
+.testimonial-card.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.testimonial-card.reveal--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.testimonial-card:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.testimonial-card:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.testimonial-card:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.testimonial-card:nth-child(4) {
+    transition-delay: 0.05s;
+}
+
+.testimonial-card:nth-child(5) {
+    transition-delay: 0.15s;
+}
+
+.testimonial-card:nth-child(6) {
+    transition-delay: 0.25s;
+}
+
+.proof-badge.reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.proof-badge.reveal--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+    .testimonials__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .testimonials {
+        padding-block: 4rem;
+    }
+
+    .testimonials__grid {
+        grid-template-columns: 1fr;
+    }
+}
